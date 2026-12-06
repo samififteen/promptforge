@@ -204,13 +204,11 @@ The proxy:
 
 ### Runnable models
 
-The proxy allowlists four Groq models (keep `src/data/models.ts` and `server/ai-handler.js` in sync):
+The proxy allowlists three Groq models (keep `src/data/models.ts` and `server/ai-handler.js` in sync):
 
 - `openai/gpt-oss-120b` — strongest reasoning (default)
 - `openai/gpt-oss-20b` — fastest rewrites
 - `qwen/qwen3.8-27b` — structured output and multilingual prompts
-- `openai/gpt-oss-120b`
-- `openai/gpt-oss-20b`
 
 Prompts also carry a **target model** field (GPT-4o, Claude Sonnet, Gemini Pro, etc.). That is organization metadata only — PromptForge does not pretend to connect to providers it cannot run. Only Groq models appear in the playground.
 
@@ -270,7 +268,7 @@ promptforge/
 │  ├─ components/
 │  │  ├─ common/           # toasts, dialogs, copy, tags, variables, docs
 │  │  ├─ dashboard/        # stat cards, charts, activity feed
-│  │  ├─ landing/          # animated hero editor preview
+│  │  ├─ landing/          # terminal-style hero editor preview
 │  │  ├─ layout/           # logo, app shell, sidebar, mobile nav
 │  │  ├─ prompt-builder/   # live preview, version history
 │  │  ├─ prompt-library/   # prompt card, preview dialog
@@ -364,6 +362,26 @@ The server listens on `127.0.0.1:${PORT}` (default `4173`) and:
 - refuses path traversal outside `dist/`.
 
 Put it behind a reverse proxy with TLS. Set `GROQ_API_KEY` in the host's secret manager, not in the repository.
+
+### Publishing to GitHub
+
+```bash
+git init -b main
+git add .
+git commit -m "Initial commit: PromptForge prompt engineering workspace"
+gh repo create promptforge --public \
+  --description "Local-first prompt engineering workspace to build, improve, version and test prompts. React + TypeScript + Groq." \
+  --source=. --remote=origin --push
+```
+
+Without the GitHub CLI, run the first three commands above, create an empty repository in the browser, then push manually:
+
+```bash
+git remote add origin https://github.com/<your-username>/promptforge.git
+git push -u origin main
+```
+
+`.env` is git-ignored and must stay that way. GitHub Pages only serves static files, so the AI proxy will not run there; deploy `server/` to a Node host and set `GROQ_API_KEY` in that host's environment.
 
 ### Static hosting
 
