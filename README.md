@@ -377,7 +377,7 @@ gh repo create promptforge --public \
 Without the GitHub CLI, run the first three commands above, create an empty repository in the browser, then push manually:
 
 ```bash
-git remote add origin https://github.com/<your-username>/promptforge.git
+git remote add origin https://github.com/samififteen/promptforge.git
 git push -u origin main
 ```
 
