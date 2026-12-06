@@ -80,22 +80,31 @@ Nine goals: improve clarity, add context, add detail, shorten, structure, optimi
 
 ## Screenshots
 
-> Replace these placeholders with real screenshots after running the app.
+Captured at 1440×900 in the dark theme.
 
-| Surface | Screenshot |
-| --- | --- |
-| Landing page | `docs/screenshots/landing.png` _(placeholder)_ |
-| Dashboard | `docs/screenshots/dashboard.png` _(placeholder)_ |
-| Prompt Builder | `docs/screenshots/builder.png` _(placeholder)_ |
-| Prompt Improver | `docs/screenshots/improver.png` _(placeholder)_ |
-| Prompt Library | `docs/screenshots/library.png` _(placeholder)_ |
-| Playground | `docs/screenshots/playground.png` _(placeholder)_ |
+### Landing page
 
-Suggested capture flow:
+![PromptForge landing page with the builder preview](docs/screenshots/landing.png)
 
-1. `npm run dev`, open `http://127.0.0.1:5173`.
-2. Capture each route at 1440×900 for desktop shots.
-3. Save the files under `docs/screenshots/` and update the paths above.
+### Dashboard
+
+![Dashboard with prompt counts, category chart and seven-day activity](docs/screenshots/dashboard.png)
+
+### Prompt Builder
+
+![Prompt Builder with a React template and live variable preview](docs/screenshots/builder.png)
+
+### Prompt Improver
+
+![Prompt Improver with nine rewrite goals and a model selector](docs/screenshots/improver.png)
+
+### Prompt Library
+
+![Prompt Library with search, category filters and saved prompts](docs/screenshots/library.png)
+
+### Playground
+
+![Prompt Playground with prompt input, model selector and run history](docs/screenshots/playground.png)
 
 ---
 
