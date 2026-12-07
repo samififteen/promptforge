@@ -130,9 +130,12 @@ const server = http.createServer(async (req, res) => {
 });
 
 const port = Number(process.env.PORT) || 4173;
+// Hosting platforms (Render, containers) route to the service over the network,
+// so the production server must accept connections on all interfaces.
+const host = process.env.HOST || '0.0.0.0';
 
-server.listen(port, '127.0.0.1', () => {
-  console.log(`PromptForge is running at http://127.0.0.1:${port}`);
+server.listen(port, host, () => {
+  console.log(`PromptForge is running at http://${host}:${port}`);
   if (!apiKey) {
     console.log(
       'AI features are disabled: no GROQ_API_KEY found in .env. Add a key and restart to enable them.'
