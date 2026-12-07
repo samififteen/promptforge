@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/ai/:path*",
+      "destination": "https://promptforge-api-3haj.onrender.com/api/ai/:path*"
+    }
+  ]
+}
