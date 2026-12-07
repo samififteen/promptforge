@@ -6,6 +6,8 @@ PromptForge is a local-first prompt engineering workspace. Write structured prom
 
 Built with React, Vite, TypeScript, Tailwind CSS, Framer Motion and Recharts, with Groq for AI features through a server-side proxy.
 
+**Live demo:** <https://promptforge-azure-zeta.vercel.app/> — Vercel hosts the app; the Groq proxy runs on Render.
+
 ---
 
 ## Overview
