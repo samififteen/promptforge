@@ -363,6 +363,17 @@ The server listens on `127.0.0.1:${PORT}` (default `4173`) and:
 
 Put it behind a reverse proxy with TLS. Set `GROQ_API_KEY` in the host's secret manager, not in the repository.
 
+### Deployed instance (Vercel + Render)
+
+The live site at <https://promptforge-azure-zeta.vercel.app> splits the app across two hosts:
+
+- **Vercel** serves the built SPA from `dist/`.
+- **Render** runs the Node server (`promptforge-api`, free plan): `npm ci && npm run build` then `npm start`, with a health check on `/api/ai/status`.
+- `vercel.json` rewrites `/api/ai/*` to the Render URL, so the browser still calls the same origin and the Groq key never reaches the client.
+- `GROQ_API_KEY` is set only in Render's environment variables. No Vercel environment variable is required.
+
+Render's free plan spins the service down after inactivity, so the first AI request after a quiet period can take 30–60 seconds while it wakes.
+
 ### Publishing to GitHub
 
 ```bash
